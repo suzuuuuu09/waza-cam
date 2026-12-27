@@ -1,0 +1,18 @@
+{
+  "name": "waza-cam",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun ./index.html",
+    "start": "NODE_ENV=production bun ./index.html",
+    "test": "bun test",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.5.0"
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0",
+    "typescript": "7.1.2"
+  }
+}

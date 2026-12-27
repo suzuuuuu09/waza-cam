@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>技カメラ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho+B1:wght@800&display=swap"
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body data-scene="cover">
+    <main class="cover">
+      <section class="koma opening">
+        <div>
+          <h1>技カメラ</h1>
+          <p>カメラの前で構えると、技が出る。</p>
+          <button id="start" type="button">カメラをつける</button>
+          <p id="message" role="status"></p>
+          <p class="note">
+            映像はこのブラウザの中だけで処理します。手の検出に使う MediaPipe の利用統計は Google に送られます。
+          </p>
+        </div>
+      </section>
+
+      <section class="koma kamehameha">
+        <div>
+          <span class="sign" aria-hidden="true">🫸🫷</span>
+          <h2>かめはめ波</h2>
+          <p>両手を近づけて溜め、カメラへ突き出す</p>
+        </div>
+      </section>
+
+      <section class="koma murasaki">
+        <div>
+          <span class="sign" aria-hidden="true">☝️☝️</span>
+          <h2>虚式「茈」</h2>
+          <p>両手の人差し指を立て、指先を合わせる</p>
+        </div>
+      </section>
+
+      <section class="koma domain">
+        <div>
+          <span class="sign" aria-hidden="true">🤞</span>
+          <h2>無量空処</h2>
+          <p>人差し指と中指を交差させる</p>
+        </div>
+      </section>
+
+      <section class="koma genkidama">
+        <div>
+          <span class="sign" aria-hidden="true">🙌</span>
+          <h2>元気玉</h2>
+          <p>両手を高く上げて溜め、振り下ろす</p>
+        </div>
+      </section>
+
+      <section class="koma reigan">
+        <div>
+          <span class="sign" aria-hidden="true">👉</span>
+          <h2>霊丸</h2>
+          <p>指鉄砲で溜め、指先を跳ね上げる</p>
+        </div>
+      </section>
+
+      <section class="koma chidori">
+        <div>
+          <span class="sign" aria-hidden="true">🖐️</span>
+          <h2>千鳥</h2>
+          <p>指先を下に向けて溜め、突き出す</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="stage">
+      <canvas id="stage" role="img" aria-label="技の演出を重ねたカメラ映像"></canvas>
+      <div id="title" role="status"></div>
+      <ul class="guide">
+        <li><b>かめはめ波</b>両手を近づけて溜め、突き出す</li>
+        <li><b>虚式「茈」</b>両手の人差し指を立て、指先を合わせる</li>
+        <li><b>無量空処</b>人差し指と中指を交差させる</li>
+        <li><b>元気玉</b>両手を高く上げて溜め、振り下ろす</li>
+        <li><b>霊丸</b>指鉄砲で溜め、指先を跳ね上げる</li>
+        <li><b>千鳥</b>指先を下に向けて溜め、突き出す</li>
+      </ul>
+    </div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

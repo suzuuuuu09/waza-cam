@@ -1,0 +1,373 @@
+/* 表紙は白黒の漫画のページ、カメラをつけると色がつく。 */
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --ao: #286eff;
+  --aka: #ff2d28;
+  --murasaki: #a53cff;
+  --ki: #1f9dff;
+  --shout: "Dela Gothic One", sans-serif;
+  --incantation: "Shippori Mincho B1", serif;
+  --line: 5px;
+  --gutter: 14px;
+  --slant: 7vw;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+[data-scene="cover"] .stage,
+[data-scene="stage"] .cover {
+  display: none;
+}
+
+/* ---- 表紙 ---- */
+
+/* 漫画と同じく、右上から左下へ読む並び。 */
+.cover {
+  display: grid;
+  grid-template:
+    "kamehameha kamehameha kamehameha opening opening opening" 1.15fr
+    "domain domain domain murasaki murasaki murasaki" 1fr
+    "genkidama genkidama reigan reigan chidori chidori" 0.95fr
+    / 1fr 1fr 1fr 1fr 1fr 1fr;
+  gap: var(--gutter);
+  min-height: 100dvh;
+  padding: var(--gutter);
+}
+
+.koma {
+  position: relative;
+  padding: var(--line);
+  background: var(--ink);
+  clip-path: polygon(var(--shape));
+}
+
+.koma > div {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  height: 100%;
+  padding: 1.5rem;
+  background: var(--paper);
+  text-align: center;
+  clip-path: polygon(var(--shape));
+}
+
+.kamehameha {
+  --shape: 0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%;
+  grid-area: kamehameha;
+}
+
+.opening {
+  --shape: var(--slant) 0, 100% 0, 100% 100%, 0 100%;
+  grid-area: opening;
+  margin-left: calc(-1 * var(--slant));
+}
+
+.domain {
+  --shape: 0 0, calc(100% - var(--slant)) 0, 100% 100%, 0 100%;
+  grid-area: domain;
+}
+
+.murasaki {
+  --shape: 0 0, 100% 0, 100% 100%, var(--slant) 100%;
+  grid-area: murasaki;
+  margin-left: calc(-1 * var(--slant));
+}
+
+.genkidama,
+.reigan,
+.chidori {
+  --slant: 4vw;
+}
+
+.genkidama {
+  --shape: 0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%;
+  grid-area: genkidama;
+}
+
+.reigan {
+  --shape: var(--slant) 0, calc(100% - var(--slant)) 0, 100% 100%, 0 100%;
+  grid-area: reigan;
+  margin-left: calc(-1 * var(--slant));
+}
+
+.chidori {
+  --shape: 0 0, 100% 0, 100% 100%, var(--slant) 100%;
+  grid-area: chidori;
+  margin-left: calc(-1 * var(--slant));
+}
+
+.koma h2 {
+  font-size: clamp(1.8rem, 3.6vw, 3.4rem);
+  line-height: 1.25;
+}
+
+.sign {
+  font-size: clamp(3.5rem, min(8vw, 12vh), 7rem);
+  line-height: 1.2;
+  filter: grayscale(1) contrast(1.5);
+}
+
+.opening > div {
+  justify-items: start;
+  padding-inline: calc(var(--slant) + 2vw) 2rem;
+  text-align: left;
+}
+
+.opening h1 {
+  font: 400 clamp(3.2rem, 7.4vw, 7.5rem) / 1.1 var(--shout);
+}
+
+.opening p {
+  font-size: 1.1rem;
+}
+
+.opening .note {
+  max-width: 34em;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+#start {
+  margin-top: 1.25rem;
+  padding: 0.7em 1.4em;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 1.35rem / 1.3 var(--shout);
+  cursor: pointer;
+}
+
+#start:hover {
+  background: var(--aka);
+}
+
+#start:focus-visible {
+  outline: 4px solid var(--ao);
+  outline-offset: 4px;
+}
+
+#start:disabled {
+  background: #666;
+  cursor: progress;
+}
+
+#message:not(:empty) {
+  margin-top: 0.75rem;
+}
+
+/* 集中線 */
+.kamehameha > div {
+  background:
+    radial-gradient(ellipse 58% 62% at center, var(--paper) 62%, transparent 100%),
+    repeating-conic-gradient(var(--ink) 0 0.7deg, var(--paper) 0.7deg 2.3deg, var(--ink) 2.3deg 2.6deg, var(--paper) 2.6deg 5deg);
+}
+
+/* スクリーントーン */
+.murasaki > div {
+  background:
+    linear-gradient(105deg, transparent 8%, var(--paper) 32% 72%, transparent 96%),
+    radial-gradient(var(--ink) 32%, transparent 36%) 0 0 / 9px 9px var(--paper);
+}
+
+/* 「玉」と「霊」は太いゴシックだとつぶれて読めないので、かめはめ波以外は明朝にする。 */
+.koma h2 {
+  font-family: var(--incantation);
+  font-weight: 800;
+}
+
+.kamehameha h2 {
+  font-family: var(--shout);
+  font-weight: 400;
+}
+
+.domain > div {
+  background:
+    radial-gradient(1.5px 1.5px at 22px 31px, #fff 90%, transparent) 0 0 / 97px 89px,
+    radial-gradient(1px 1px at 61px 13px, #fff 90%, transparent) 0 0 / 71px 113px,
+    radial-gradient(2px 2px at 140px 90px, #fff 90%, transparent) 0 0 / 211px 173px,
+    var(--ink);
+  color: var(--paper);
+}
+
+/* 頭上の大きな玉 */
+.genkidama > div {
+  background:
+    radial-gradient(ellipse 85% 96% at 50% 0, var(--paper) 0 98.5%, var(--ink) 98.5% 100%, transparent 100%),
+    radial-gradient(var(--ink) 38%, transparent 42%) 0 0 / 7px 7px var(--paper);
+}
+
+/* 弾が飛んだあとの波紋 */
+.reigan > div {
+  background:
+    radial-gradient(ellipse 66% 60% at center, var(--paper) 76%, transparent 100%),
+    repeating-radial-gradient(circle at center, var(--ink) 0 2px, var(--paper) 2px 11px);
+}
+
+.chidori > div {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* 左右を走る稲妻 */
+.chidori > div::before {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  clip-path: polygon(
+    17% 0, 12% 34%, 17% 32%, 8% 68%, 14% 65%, 9% 100%, 19% 56%, 13% 59%, 21% 24%, 16% 26%, 20% 0,
+    88% 0, 82% 30%, 87% 28%, 79% 62%, 85% 59%, 80% 100%, 91% 51%, 85% 54%, 93% 20%, 88% 22%, 92% 0
+  );
+  content: "";
+}
+
+/* 狭い画面では稲妻に重なるので、重なった部分だけ文字の白黒を反転する。 */
+.chidori p {
+  mix-blend-mode: difference;
+}
+
+.chidori .sign {
+  rotate: 180deg;
+}
+
+/* ---- 技を出す画面 ---- */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+#stage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#title {
+  --glow: var(--ki);
+  position: absolute;
+  inset-block: 0;
+  right: 4vw;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 800 min(19vh, 24vw) / 1 var(--incantation);
+  writing-mode: vertical-rl;
+  -webkit-text-stroke: 0.09em var(--glow);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 0 0.14em var(--glow));
+  pointer-events: none;
+}
+
+#title span {
+  animation: slam 180ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+[data-waza="kamehameha"] #title {
+  font-family: var(--shout);
+  font-weight: 400;
+}
+
+:is([data-waza="kamehameha"], [data-waza="genkidama"], [data-waza="reigan"])[data-phase="release"] #title {
+  font-size: min(52vh, 52vw);
+}
+
+[data-waza="chidori"] #title {
+  --glow: #5a63ff;
+}
+
+[data-waza="chidori"][data-phase="release"] #title {
+  font-size: min(36vh, 36vw);
+}
+
+[data-waza="murasaki"] #title {
+  --glow: var(--murasaki);
+  font-size: min(30vh, 34vw);
+}
+
+[data-waza="domain"] #title {
+  --glow: #2a35b8;
+}
+
+@keyframes slam {
+  from {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+/* 漫画のナレーション枠 */
+.guide {
+  position: absolute;
+  bottom: var(--gutter);
+  left: var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  transition: opacity 200ms;
+}
+
+.guide li {
+  justify-self: start;
+  padding: 0.2em 0.8em;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.guide b {
+  margin-right: 0.8em;
+}
+
+body:not([data-waza="idle"]) .guide {
+  opacity: 0;
+}
+
+@media (max-width: 760px) {
+  .cover {
+    grid-template: "opening" "kamehameha" "murasaki" "domain" "genkidama" "reigan" "chidori" / 1fr;
+  }
+
+  .guide {
+    grid-template-columns: 1fr;
+  }
+
+  .koma {
+    --shape: 0 0, 100% 0, 100% 100%, 0 100%;
+    min-height: 15rem;
+    margin-left: 0;
+  }
+
+  .opening > div {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #title span {
+    animation: none;
+  }
+
+  .guide {
+    transition: none;
+  }
+}
